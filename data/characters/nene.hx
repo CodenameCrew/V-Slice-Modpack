@@ -234,7 +234,7 @@ function update(elapsed) {
 	}
 
 	abot.update(elapsed);
-	abot.setPosition(globalOffset.x + this.x - 100, globalOffset.y + this.y + 316);
+	abot.setPosition(globalOffset.x + this.x - 100 + Std.int(this.extra['abotOffX']), globalOffset.y + this.y + 316 + Std.int(this.extra['abotOffY']));
 	updateFFT();
 	abotViz.update(elapsed);
 	abotViz.setPosition(abot.x + 205, abot.y + 90);
