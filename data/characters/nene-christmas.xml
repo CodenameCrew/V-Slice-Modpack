@@ -1,0 +1,15 @@
+<!DOCTYPE codename-engine-character>
+<character x="300" y="350" abotOffY="-360" abotOffX="-340" color="#EB6BA3" isGF="true" camx="20" camy="150" sprite="nene-christmas/nene-christmas">
+	<!-- smort -->
+	<ext script="nene" folder="data/characters/" />
+
+	<anim name="danceLeft" label="true" anim="Idle" indices="0..14"/>
+	<anim name="danceRight" label="true" anim="Idle" indices="15..29"/>
+	<anim name="combo50" label="true" anim="ComboCheer" x="-123" y="56"/>
+	<anim name="drop70" label="true" anim="Laugh" indices="0..11,7..9,19,11,7..11"/>
+	<anim name="laughCutscene" label="true" anim="Laugh" indices="0..11,7..11,7..11,7..11,7..11,7..11"/>
+	<anim name="combo200" label="true" anim="ComboFawn" x="-40" y="-19" indices="0..6,4..6,4..6,4..6"/>
+	<anim name="raiseKnife" label="true" anim="KnifeRaise" y="51.5"/>
+	<anim name="idleKnife" label="true" anim="KnifeIdle" x="-98.5" y="51.5"/>
+	<anim name="lowerKnife" label="true" anim="KnifeLower" x="134.5" y="51" indices="0..9"/>
+</character>

@@ -1,0 +1,28 @@
+{
+	"color": "#A0D1FF",
+	"customValues": {
+		"ratings": {
+			"easy": 3,
+			"normal": 4,
+			"hard": 5
+		},
+		"artist": "Teravex (ft. Saruky)",
+		"charter": "fabs + Spazkid",
+		"album": "volume4",
+		"noteStyle": "funkin"
+	},
+	"opponentModeAllowed": true,
+	"icon": "face",
+	"instSuffix": "-pico",
+	"difficulties": [
+		"easy",
+		"normal",
+		"hard"
+	],
+	"coopAllowed": true,
+	"stepsPerBeat": 4,
+	"displayName": "Eggnog (Pico Mix)",
+	"needsVoices": false,
+	"beatsPerMeasure": 4,
+	"bpm": 150
+}

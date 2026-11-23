@@ -1,0 +1,12 @@
+<!DOCTYPE codename-engine-character>
+<character x="-213" y="32" flipX="true" camx="-50" camy="230" centercam="true" isPlayer="true" icon="pico" color="#B7D855" gameOverChar="pico-stabbed" applyStageMatrix="false" isGF="false">
+	<anim name="idle" anim="Idle" label="true"/>
+	<anim name="singLEFT" anim="Left" label="true" y="1"/>
+	<anim name="singDOWN" anim="Down" label="true"/>
+	<anim name="singUP" anim="Up" label="true"/>
+	<anim name="singRIGHT" anim="Right" label="true"/>
+	<anim name="singLEFTmiss" anim="Left Miss" label="true"/>
+	<anim name="singDOWNmiss" anim="Down Miss" label="true"/>
+	<anim name="singUPmiss" anim="Up Miss" label="true"/>
+	<anim name="singRIGHTmiss" anim="Right Miss" label="true"/>
+</character>

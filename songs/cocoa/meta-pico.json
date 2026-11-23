@@ -1,0 +1,28 @@
+{
+	"color": "#A0D1FF",
+	"customValues": {
+		"ratings": {
+			"easy": 2,
+			"hard": 4,
+			"normal": 3
+		},
+		"noteStyle": "funkin",
+		"artist": "six impala (feat. Saruky)",
+		"charter": "fabs + Spazkid",
+		"album": "expansion2"
+	},
+	"instSuffix": "-pico",
+	"opponentModeAllowed": true,
+	"icon": "face",
+	"difficulties": [
+		"easy",
+		"normal",
+		"hard"
+	],
+	"coopAllowed": true,
+	"stepsPerBeat": 4,
+	"displayName": "Cocoa (Pico Mix)",
+	"needsVoices": false,
+	"beatsPerMeasure": 4,
+	"bpm": 100
+}
