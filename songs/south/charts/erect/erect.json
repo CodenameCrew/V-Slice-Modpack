@@ -2167,7 +2167,7 @@
 			"position": "dad",
 			"strumScale": 1,
 			"vocalsSuffix": "-spooky-erect",
-			"strumLinePos": 0.2,
+			"strumLinePos": 0.25,
 			"type": 0,
 			"characters": [
 				"spooky-dark"
@@ -5318,7 +5318,7 @@
 			"position": "boyfriend",
 			"strumScale": 1,
 			"vocalsSuffix": "-bf-erect",
-			"strumLinePos": 0.7,
+			"strumLinePos": 0.75,
 			"type": 1,
 			"characters": [
 				"bf-dark"

@@ -18,6 +18,13 @@ function initialize() {
 	}
 	catch(e:Any) {trace(e);}
 	*/
+
+	// not typing allat
+	final save = FlxG.save.data;
+
+	save.offcenterLanes ??= true;
+	save.lineariconBop 	??= true;
+	save.useCNERatings	??= false;
 }
 
 function checkInitialize() {

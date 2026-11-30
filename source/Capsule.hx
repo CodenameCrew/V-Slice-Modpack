@@ -42,15 +42,22 @@ class Capsule extends FunkinGroup {
         capsule.updateHitbox();
         capsule.antialiasing = true;
 
-        rankBadge = new FunkinSprite(0, 0, Paths.image('menus/freeplay/rankbadges'));
-        rankBadgeBlur = new FunkinSprite(0, 0, Paths.image('menus/freeplay/rankbadges'));
+        var rankPath = 'menus/freeplay/rankbadges' + (FlxG.save.data.useCNERatings ? '-cne' : '');
+        rankBadge = new FunkinSprite(0, 0, Paths.image(rankPath));
+        rankBadgeBlur = new FunkinSprite(0, 0, Paths.image(rankPath));
         //rankBadgeBlur.shader = whySoManyDetailOMFG;
         for (j in [rankBadge, rankBadgeBlur]) {
-            for (i in ['perfect', 'excellent', 'great', 'good', 'loss']) {
-                j.addAnim(i, i.toUpperCase() + ' rank0', 24, false);
+            if (FlxG.save.data.useCNERatings) {
+                for (i in ['spp', 's', 'a', 'b', 'c', 'd', 'e', 'f']) {
+                    j.addAnim(i, i + '0', 24, false);
+                }
+            } else {
+                for (i in ['perfect', 'excellent', 'great', 'good', 'loss']) {
+                    j.addAnim(i, i.toUpperCase() + ' rank0', 24, false);
+                }
+                j.addAnim('perfect-gold', 'PERFECT rank GOLD', 24, false);
+                j.playAnim('perfect-gold', true);
             }
-            j.addAnim('perfect-gold', 'PERFECT rank GOLD', 24, false);
-            j.playAnim('perfect-gold', true);
             j.scale.set(0.9, 0.9);
             j.updateHitbox();
             j.blend = BlendMode.ADD;
@@ -237,12 +244,14 @@ class Capsule extends FunkinGroup {
         diffText.text = CoolUtil.addZeros(num, 2);
     }
     public var rank:String = null;
+    public var cneRank:String = null;
     public var goldRankTimer:Float = 0;
     public function setRankFromHighscore(hi:Dynamic) {
         var wasVisible = rankBadge.visible;
         rankBadge.visible = (hi != null) && (hi.accuracy > 0);
         clipWidth = 290;
         rank = null;
+        cneRank = null;
         if (!rankBadge.visible) return;
 
         clipWidth = 245;
@@ -262,8 +271,30 @@ class Capsule extends FunkinGroup {
         } else {
             rank = 'loss';
         }
-        rankBadge.playAnim(rank, true);
-        rankBadgeBlur.playAnim(rank, true);
+        if (!FlxG.save.data.useCNERatings) {
+            rankBadge.playAnim(rank, true);
+            rankBadgeBlur.playAnim(rank, true);
+            return;
+        }
+        if (hi.accuracy >= 1) {
+            cneRank = 'spp';
+        } else if (hi.accuracy >= 0.95) {
+            cneRank = 's';
+        } else if (hi.accuracy >= 0.9) {
+            cneRank = 'a';
+        } else if (hi.accuracy >= 0.85) {
+            cneRank = 'b';
+        } else if (hi.accuracy >= 0.8) {
+            cneRank = 'c';
+        } else if (hi.accuracy >= 0.7) {
+            cneRank = 'd';
+        } else if (hi.accuracy >= 0.5) {
+            cneRank = 'e';
+        } else {
+            cneRank = 'f';
+        }
+        rankBadge.playAnim(cneRank, true);
+        rankBadgeBlur.playAnim(cneRank, true);
     }
     public function getLevelIDClean(id:String) {
         if (id.length < 1) return id;

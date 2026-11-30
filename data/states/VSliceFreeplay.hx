@@ -459,19 +459,33 @@ function postCreate() {
             hits: []
         };
 
-        var rankColor = switch (cap.rank) {
-            case 'good':
-                0xFFEF8764;
-            case 'great':
-                0xFFEAF6FF;
-            case 'excellent':
-                0xFFFDCB42;
-            case 'perfect':
-                0xFFFF58B4;
-            case 'perfect-gold':
-                0xFFFFB619;
-            default:
-                0xFF6044FF;
+        var rankColor = null;
+        if (FlxG.save.data.useCNERatings) {
+            rankColor = switch (cap.cneRank) {
+                case 'f': 0xFFFF6666;
+                case 'e': 0xFFFF9966;
+                case 'd': 0xFFFFCC99;
+                case 'c': 0xFFFFFF00;
+                case 'b': 0xFFCCFF33;
+                case 'a': 0xFF66CC99;
+                case 's': 0xFF66CCFF;
+                case 'spp': 0xFF99E6FF;
+            }
+        } else {
+            rankColor = switch (cap.rank) {
+                case 'good':
+                    0xFFEF8764;
+                case 'great':
+                    0xFFEAF6FF;
+                case 'excellent':
+                    0xFFFDCB42;
+                case 'perfect':
+                    0xFFFF58B4;
+                case 'perfect-gold':
+                    0xFFFFB619;
+                default:
+                    0xFF6044FF;
+            }
         }
     
         var overlay = new FunkinSprite();

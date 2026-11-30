@@ -868,7 +868,7 @@
 			"position": "dad",
 			"strumScale": 1,
 			"vocalsSuffix": "-spooky",
-			"strumLinePos": 0.2,
+			"strumLinePos": 0.25,
 			"type": 0,
 			"characters": [
 				"spooky"
@@ -1649,7 +1649,7 @@
 			"position": "boyfriend",
 			"strumScale": 1,
 			"vocalsSuffix": "-bf",
-			"strumLinePos": 0.7,
+			"strumLinePos": 0.75,
 			"type": 1,
 			"characters": [
 				"bf"

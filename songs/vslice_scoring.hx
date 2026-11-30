@@ -1,7 +1,7 @@
 import funkin.game.PlayState.ComboRating;
 import haxe.ds.ObjectMap;
 
-public var useCNERating = false;
+public var useCNERating = FlxG.save.data.useCNERatings;
 
 // [0 => hold:Note, 1 => score:Int, 2 => health:Float, 3 => accuracy:Float]
 var pressedHoldCaches:ObjectMap<Note, Array<Dynamic>> = new ObjectMap<Note, Array<Dynamic>>();
@@ -62,8 +62,7 @@ function onPlayerHit(e) {
 
 		e.healthGain = judgeHealth(e.rating);
 		e.score = scoreNote(diff);
-		if (useCNERating) e.accuracy = e.score / scoreNote(0.0);
-		else {
+		if (!useCNERating) {
 			if (perfect) perfect = e.rating == "sick";
 			if (e.rating != "shit" && e.rating != "bad") e.accuracy = 1;
 		}
@@ -115,16 +114,16 @@ function update(elapsed:Float) {
 		temp = cache[2];
 		note.strumLine.addHealth((cache[2] = bonusHoldHealth(duration)) - temp);
 
-		if (useCNERating) {
+		/*if (useCNERating) {
 			totalAccuracyAmount += (duration - cache[3]) / hold.sustainLength;
 			cache[3] = duration;
-		}
+		}*/
 	}
 
-	if (useCNERating) {
+	/*if (useCNERating) {
 		if (songPos > previous && player != null) player.notes.forEach(checkNoteUpdate);
 		previous = position;
-	}
+	}*/
 
 	if (hold != null) {
 		updateRating();

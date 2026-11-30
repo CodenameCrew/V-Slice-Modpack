@@ -2226,7 +2226,7 @@
 			"position": "dad",
 			"strumScale": 1,
 			"vocalsSuffix": "-spirit-erect",
-			"strumLinePos": 0.2,
+			"strumLinePos": 0.25,
 			"type": 0,
 			"characters": [
 				"spirit"
@@ -5293,7 +5293,7 @@
 			"position": "boyfriend",
 			"strumScale": 1,
 			"vocalsSuffix": "-bf-pixel-erect",
-			"strumLinePos": 0.7,
+			"strumLinePos": 0.75,
 			"type": 1,
 			"characters": [
 				"bf-pixel"

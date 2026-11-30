@@ -10,7 +10,8 @@
 	"color": -10394881,
 	"customValues": {
 		"stickerPack": "bonus-weekend1",
-		"album": "volume4"
+		"album": "volume4",
+		"forceCenterLanes": true
 	},
 	"stepsPerBeat": 4,
 	"displayName": "Blazin'",

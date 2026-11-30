@@ -1,0 +1,12 @@
+<!DOCTYPE codename-mod-options>
+<menu name="V-Slice Modpack" desc="Modify general stuff here">
+	<checkbox id="offcenterLanes" name="Off-center Lanes"
+    desc="If checked, strumlines will be moved slightly to the left, replicating the original game's strumline positions." />
+
+    <checkbox id="linearIconBop" name="Linear Icon Bop"
+    desc="If checked, icons will bump at a linear speed, like how the original game does it." />
+
+    <checkbox id="useCNERatings" name="Use CNE Ratings"
+    desc="If checked, swps out the V-Slice ratings with the default Codename ones, excluding the results screen..." />
+
+</menu>
