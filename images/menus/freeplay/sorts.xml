@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="sorts.png">
+	<!-- Created with Adobe Animate version 20.5.0.29329 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="ALL0000" x="115" y="57" width="56" height="49"/>
+	<SubTexture name="AB0000" x="2" y="2" width="54" height="54"/>
+	<SubTexture name="CD0000" x="113" y="2" width="53" height="53"/>
+	<SubTexture name="EH0000" x="173" y="57" width="52" height="50"/>
+	<SubTexture name="IL0000" x="58" y="2" width="53" height="53"/>
+	<SubTexture name="MN0000" x="58" y="57" width="55" height="50"/>
+	<SubTexture name="OR0000" x="221" y="2" width="53" height="49"/>
+	<SubTexture name="S0000" x="280" y="50" width="46" height="49"/>
+	<SubTexture name="T0000" x="276" y="2" width="49" height="46"/>
+	<SubTexture name="UZ0000" x="2" y="58" width="54" height="51"/>
+	<SubTexture name="fav0000" x="227" y="53" width="51" height="47"/>
+	<SubTexture name="num0000" x="168" y="2" width="51" height="53"/>
+</TextureAtlas>

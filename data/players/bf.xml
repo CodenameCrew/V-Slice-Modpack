@@ -1,0 +1,82 @@
+<!DOCTYPE vslice-modpack-player>
+
+<!--
+    owned characters are ""handled"" by "variation"
+    where only songs show up if their metadata's "player" key matches this player's key
+-->
+<player name="Boyfriend" stickers="standard-bf">
+    <freeplay delay="1.0" charSelectDelay="0.45">
+        <!--
+            starts in images/menus/freeplay
+            all of these are default values so they shouldnt be here
+        -->
+        <!--
+        <style capsule="freeplayCapsule" selector="freeplaySelector"
+            numbers="digital_numbers" color1="#00ccff" color2="#00ccff"/>
+        -->
+
+        <!--
+            works like regular cne sprite
+            starts in images/menus/freeplay/dj
+        -->
+        <sprite sprite="bf" defFps="24" applyStageMatrix="true">
+            <anim name="intro"          anim="Intro"                    label="true"/>
+            <anim name="idle"           anim="Idle"                     label="true" loop="true"/>
+            <anim name="afk"            anim="AFK"                      label="true"/>
+            <anim name="confirm"        anim="Confirm"                  label="true"/>
+            <anim name="fistPump-pre"   anim="Fist Pump"                label="true" indices="0..4" loop="true"/>
+            <anim name="fistPump"       anim="Fist Pump"                label="true" indices="5..41"/> <!-- there should be a thing where i can do "5..-1" to make it from frame 5 to the ending of the anim -->
+            <anim name="loss-pre"       anim="Fist Pump Loss"           label="true" indices="0..4" loop="true"/>
+            <anim name="loss"           anim="Fist Pump Loss"           label="true" indices="5..167"/>
+            <anim name="charSelect"     anim="To Character Select"      label="true"/>
+            <anim name="cartoon"        anim="Watching TV"              label="true"/>
+
+            <!-- i hope i dont have to see this again -->
+            <anim name="newUnlock"      anim="New Unlock"               label="true"/>
+        </sprite>
+    </freeplay>
+
+    <charSelect position="4">
+        <sprite sprite="bfChill" defFps="24" applyStageMatrix="true">
+            <anim name="idle" anim="pretend i know what this means"/>
+        </sprite>
+        <gf sprite="gfChill" defFps="24" applyStageMatrix="true" visualizer="false">
+            <anim name="idle" anim="pretend i know what this means"/>
+        </gf>
+    </charSelect>
+
+    <results>
+        <!-- i dont want duplicates lowk -->
+        <rank name="perfect_gold,perfect" music="results-perfect">
+            <!-- naughtyness on -->
+            <naughtyness>
+                <sprite sprite="bed sprite here">
+                    <!-- anims -->
+                </sprite>
+
+                <sprite sprite="hearts here" delay="4.41">
+                    <!-- anims -->
+                </sprite>
+            </naughtyness>
+
+            <!-- naughtyness off -->
+            <no-naughtyness>
+                <sprite sprite="bed sprite here">
+                    <!-- anims -->
+                </sprite>
+
+                <sprite sprite="tickle fight here" delay="4.41">
+                    <!-- anims -->
+                </sprite>
+            </no-naughtyness>
+        </rank>
+
+        <rank name="excellent" music="results-excellent">
+            <sprite sprite="bf holding gf sprite here">
+                <!-- anims -->
+            </sprite>
+        </rank>
+
+        <!-- ...and so on -->
+    </results>
+</player>

@@ -28,5 +28,4 @@ function postCreate() {
     }
     camFollow.y = bg.getGraphicMidpoint().y;
     FlxG.camera.follow(camFollow, null, 0.06);
-
 }
