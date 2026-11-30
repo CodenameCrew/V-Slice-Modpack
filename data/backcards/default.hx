@@ -130,6 +130,11 @@ class BackingCard extends CustomGroup {
             FlxTween.tween(i.velocity, {x: 0}, 1);
         }
     }
+
+    // spaghetti
+    public function onChangeSelection(capsule) {
+
+    }
     
     function makeTextBackdrop(text, ?bold, ?size) {
         bold ??= false;

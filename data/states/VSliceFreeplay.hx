@@ -693,7 +693,6 @@ function addSharedCapsuleShit(cap) {
     cap.glowColor1 = glowColor1;
     cap.glowColor2 = glowColor2;
     cap.text.textField.filters = textFilters;
-    cap.textBlur.color = cap.glowColor2;
 
     if (!Options.lowMemoryMode) {
         cap.rankBadgeBlur.shader = blurShader;
@@ -866,6 +865,7 @@ function changeSelection(ch, ?silent) {
     if (cap.name == null) {
         changeAlbum(curAlbum = albumDatas['__placeholder__']);
         updateStars(0);
+        bg.onChangeSelection(cap);
         return;
     }
     final meta = cap?.curMeta ?? cap?.curMeta?.parent;
@@ -875,6 +875,8 @@ function changeSelection(ch, ?silent) {
         changeAlbum(albumDatas[newAlbum]);
     }
     updateStars(Reflect.field(meta?.customValues?.ratings, curSelectedDiffData.name) ?? 0);
+
+    bg.onChangeSelection(cap);
 }
 var curStars = 0;
 function updateStars(count:Int) {
@@ -1126,7 +1128,7 @@ function selectSong(id) {
 
         bg.select();
 
-        new FlxTimer().start(1.3, (_) -> {
+        new FlxTimer().start(Std.parseFloat(xml?.get('delay')) ?? 1.0, (_) -> {
             var overlay = new FunkinSprite();
             add(overlay);
             overlay.makeSolid(FlxG.width, FlxG.height, -1);

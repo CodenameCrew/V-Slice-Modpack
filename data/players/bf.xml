@@ -5,13 +5,15 @@
     where only songs show up if their metadata's "player" key matches this player's key
 -->
 <player name="Boyfriend" stickers="standard-bf">
-    <freeplay charSelectDelay="0.45">
+    <freeplay delay="1.0" charSelectDelay="0.45">
         <!--
             starts in images/menus/freeplay
             all of these are default values so they shouldnt be here
         -->
+        <!--
         <style capsule="freeplayCapsule" selector="freeplaySelector"
             numbers="digital_numbers" color1="#00ccff" color2="#00ccff"/>
+        -->
 
         <!--
             works like regular cne sprite

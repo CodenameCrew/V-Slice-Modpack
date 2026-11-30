@@ -123,6 +123,11 @@ class BackingCard extends CustomGroup {
             FlxTween.tween(i.velocity, {x: 0}, 0.8, {ease: FlxEase.sineIn});
         }
     }
+
+    // spaghetti
+    public function onChangeSelection(capsule) {
+
+    }
     
     override public function update(elapsed:Float):Void
     {

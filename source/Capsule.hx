@@ -288,6 +288,7 @@ class Capsule extends FunkinGroup {
         capsule.playAnim('select', true);
         capsule.centerOffsets(false);
         textBlur.alpha = text.alpha = 1;
+        textBlur.color = glowColor2;
         selected = true;
         rankBadge.color = rankBadgeBlur.color = -1;
         text.blend = null;
@@ -297,6 +298,7 @@ class Capsule extends FunkinGroup {
         capsule.centerOffsets(false);
         text.alpha = 0.6;
         textBlur.alpha = 0;
+        textBlur.color = glowColor1;
         selected = false;
         rankBadge.color = 0xaaaaaa;
         rankBadgeBlur.color = 0xdddddd;

@@ -5,7 +5,7 @@
     where only songs show up if their metadata's "player" key matches this player's key
 -->
 <player name="Pico" stickers="standard-pico">
-    <freeplay charSelectDelay="0.45">
+    <freeplay delay="1.45" charSelectDelay="0.45">
         <!--
             starts in images/menus/freeplay
             all of these are default values so they shouldnt be here
