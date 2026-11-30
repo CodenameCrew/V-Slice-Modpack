@@ -1,10 +1,10 @@
 class ScoreCounter extends FunkinSprite {
     var numbers = [];
     var numberString = ['ZERO', 'ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT', 'NINE'];
-    public function new() {
+    public function new(?sprite:String) {
         super();
         for (i in 0...7) {
-            var num = new FunkinSprite(i * 60, 0, Paths.image('menus/freeplay/digital_numbers'));
+            var num = new FunkinSprite(i * 60, 0, Paths.image(sprite ?? 'menus/freeplay/digital_numbers'));
             for (x => j in numberString) {
                 num.addAnim(Std.string(x), j + ' DIGITAL', 24, false, null, null, 
                     x == 1 ? -62 : 0 // ?????????????

@@ -1,4 +1,4 @@
-var characters = ['bf', 'pico'/*, 'gf'*/];
+var characters = Paths.getFolderContent('data/players').map((a) -> { var _ = a.split('.'); _.pop(); return _.join('.'); });
 var curSelected = 0;
 var text = new FunkinText(500, 500, 500);
 var icon = new HealthIcon();

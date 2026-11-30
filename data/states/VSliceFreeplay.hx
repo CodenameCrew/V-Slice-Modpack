@@ -24,6 +24,18 @@ var capsuleGroup = new FlxSpriteGroup();
 var fpList = FreeplaySonglist.get();
 var swList = StoryWeeklist.get(null, false);
 var character = freeplayCurCharacter;
+var __characterXML = Xml.parse(Assets.getText(Paths.xml('players/' + character))).firstElement();
+var xml = null;
+if (__characterXML != null) {
+    for (i in __characterXML.elementsNamed('freeplay')) {
+        xml = i;
+    }
+}
+function getStyleKey(k, d) {
+    if (xml != null) return xml?.elementsNamed('style')?.array[0]?.get(k) ?? d;
+    return d;
+}
+
 var finalSongList = [];
 
 var albumDatas = [
@@ -135,6 +147,10 @@ void main() {
 ');
 var bg = getBackground();
 bg.bg = stupidDadBG;
+
+// the actual character sprite
+var player:FunkinSprite;
+
 var fgBar = new FunkinSprite();
 var album = new FunkinSprite(0, 0, Paths.image('menus/freeplay/album-placeholder'));
 var albumName = new FunkinSprite(0, 0, Paths.image('menus/freeplay/albums/volume1-text'));
@@ -145,15 +161,16 @@ var highscoreTxt = new FunkinSprite(0, 70, Paths.image('menus/freeplay/highscore
 var highscoreAnimTimerForNoReason:Float = 0;
 var clearBox = new FunkinSprite(0, 65, Paths.image('menus/freeplay/clearBox'));
 var clearPercent = new Alphabet(0, 86, '100', 'freeplay-clear');
-var scoreCounter = new ScoreCounter();
+var scoreCounter = new ScoreCounter('menus/freeplay/' + getStyleKey('numbers', 'digital_numbers'));
 var diffSprite = new FunkinSprite(0, 67);
 var diffDots = new FunkinSprite(Std.int(FlxG.width * 0.156), 170, Paths.image('menus/freeplay/separator'));
 var letterSort:LetterSort;
 var hintText = new FunkinText(0, 18, Std.int(FlxG.width * 0.5), 'Press [ LOL ] to instantly die', 32);
 // shared capsule stuff
-var glowColor = 0x00ccff;
+var glowColor1 = FlxColor.fromString(getStyleKey('color1', '#00ccff'));
+var glowColor2 = FlxColor.fromString(getStyleKey('color2', '#00ccff'));
 var textFilters = [
-    new GlowFilter(glowColor, 1, 5, 5, 210, 1)
+    new GlowFilter(glowColor1, 1, 5, 5, 210, 1)
 ];
 // no support for inner glow filter so this will do
 var HANG_FUNKIN_CREW_BY_JUMPER_CABLES = new FunkinShader('
@@ -188,7 +205,8 @@ void main() {
 ');
 
 function makeArrow() {
-    var arrow = new FunkinSprite(0, 0, Paths.image('menus/freeplay/freeplaySelector'));
+    var freeplaySelector = getStyleKey('selector', 'freeplaySelector');
+    var arrow = new FunkinSprite(0, 0, Paths.image('menus/freeplay/' + freeplaySelector));
     arrow.antialiasing = true;
     arrow.addAnim('idle', 'arrow pointer loop', 24, true);
     arrow.addAnim('select', 'arrow pointer loop', 6, false, null, [0]); // i dont want to use manual timers
@@ -220,6 +238,21 @@ function create() {
 
     stupidDadBG.scrollFactor.set();
     add(bg);
+
+    var node = xml != null ? xml?.elementsNamed('sprite')?.array[0] : null;
+    if (node != null) {
+        final finishers = ['intro', 'afk', 'fistPump', 'loss'];
+
+        player = XMLUtil.createSpriteFromXML(node, 'menus/freeplay/dj/', 0);
+        player.playAnim('intro', true);
+        player.animation.onFinish.add((a) -> {
+            if (finishers.contains(a)) {
+                player.playAnim('idle', true);
+            }
+        });
+        player.x += (FlxG.width * 0.25) - 290;
+        add(player);
+    }
     
     add(diffSprite);
     add(stupidDadBG);
@@ -373,6 +406,8 @@ function create() {
     add(scoreCounter);
 }
 
+var afkTimer = 0;
+
 function postCreate() {
     capsuleGroup.setPosition(Std.int(FlxG.width * 0.5 - 243), Std.int(FlxG.height * 0.5 - 111));
 
@@ -447,7 +482,7 @@ function postCreate() {
         overlay.color = 0x000000;
         overlay.alpha = 0.75;
 
-        var displayCap = new Capsule();
+        var displayCap = new Capsule('menus/freeplay/' + getStyleKey('capsule', 'freeplayCapsule'));
         displayCap.meta = cap.meta;
         displayCap.loadData(cap.curMeta);
         displayCap.setDifficultyText(Std.parseInt(cap.diffText.text));
@@ -459,6 +494,9 @@ function postCreate() {
         displayCap.select();
         displayCap.selected = false; // no text scrolling
         add(displayCap);
+
+        var isLoss = curSelectedDiffData.highscore.accuracy < 0.69;
+        player?.playAnim((isLoss ? 'loss' : 'fistPump') + '-pre', true);
 
         var vignette = new FunkinSprite(0, 0, Paths.image('menus/freeplay/rank-vignette'));
         add(vignette);
@@ -484,12 +522,7 @@ function postCreate() {
         sparksAdd.updateHitbox();
         sparksAdd.antialiasing = true;
 
-        // no proper way of getting width and height for now
-        displayCap.setPosition(
-            (FlxG.width  * 0.5) - 230,
-            (FlxG.height * 0.5) - 60
-        );
-        displayCap.origin.set(230, 60);
+        displayCap.setPosition(capsuleGroup.x, capsuleGroup.y + 50);
 
         new FlxTimer().start(0.6, (_) -> {
             displayCap.setRankFromHighscore(curSelectedDiffData.highscore);
@@ -617,6 +650,8 @@ function postCreate() {
                         });
                     }
 
+                    player?.playAnim(isLoss ? 'loss' : 'fistPump', true);
+
                     new FlxTimer().start(0.6, (_) -> {
                         enableControls = true;
                         new FlxTimer().start(1.4, (_) -> {
@@ -655,8 +690,10 @@ function postCreate() {
 var blurShader = FunkinShader.fromFile('gaussian-blur');
 blurShader._amount = 1;
 function addSharedCapsuleShit(cap) {
-    cap.glowColor = glowColor;
+    cap.glowColor1 = glowColor1;
+    cap.glowColor2 = glowColor2;
     cap.text.textField.filters = textFilters;
+    cap.textBlur.color = cap.glowColor2;
 
     if (!Options.lowMemoryMode) {
         cap.rankBadgeBlur.shader = blurShader;
@@ -677,18 +714,21 @@ var lerpAccuracy = 0;
 var enableControls = true;
 function update(elapsed) {
     var pressedDiff = false;
+    afkTimer += elapsed;
     if (enableControls) {
         for (basic in turboBasics) basic.update(elapsed);
 
         if (controls.CHANGE_MODE || (FlxG.mouse.justPressed && (FlxG.mouse.x < FlxG.width * 0.25) && (FlxG.mouse.y > 260))) {
             enableControls = false;
+            afkTimer = 0;
             CoolUtil.playMenuSFX(1).persist = true;
             FlxG.sound.music.fadeOut(1);
 
-            // this looks so awful
-            bg.switch();
+            bg.switchCharacter();
 
-            final scrollStartDelay = 0.45;
+            final scrollStartDelay = Std.parseFloat(xml?.get('charSelectDelay')) ?? 0.45;
+
+            player?.playAnim('charSelect', true);
 
             FlxTween.tween(FlxG.camera.scroll, {y: 250}, 0.9, {startDelay: scrollStartDelay, ease: FlxEase.backIn});
             FlxTween.tween(Framerate.offset, {y: 0}, 0.8, {startDelay: scrollStartDelay, ease: FlxEase.backIn});
@@ -778,6 +818,7 @@ function destroy() {
 }
 function changeSort(ch, ?silent) {
     silent ??= false;
+    afkTimer = 0;
     curSelectedSort = FlxMath.wrap(curSelectedSort + ch, 0, sortList.length - 1);
     curSort = sortList[curSelectedSort].sort;
     regenSongRegistry(curSort, curTrackedVariation, curTrackedDiff);
@@ -791,6 +832,7 @@ function changeSort(ch, ?silent) {
 function changeSelection(ch, ?silent) {
     silent ??= false;
 
+    afkTimer = 0;
     var pastDiff = curSelectedDiffData?.name ?? null;
 
     var pastSelected = curSelected;
@@ -921,6 +963,8 @@ function changeDifficulty(ch, ?silent, ?sel, ?forceAnim) {
     sel ??= true;
     forceAnim ??= false;
 
+    afkTimer = 0;
+
     var pastSelectedDiff = curSelectedDiff;
     curSelectedDiff += ch;
 
@@ -1045,6 +1089,9 @@ function selectSong(id) {
     }
     if (capsuleGroup.members[id] != null) {
         CoolUtil.playMenuSFX(1);
+
+        player?.playAnim('confirm', true);
+
         var c = capsuleGroup.members[id];
         if (c.icon.visible) c.icon.playAnim('confirm', true);
         var flickerState = false;
@@ -1056,7 +1103,7 @@ function selectSong(id) {
             flickerState = !flickerState;
             c.text.textField.filters[0].color = flickerState ? 0xffffff : 0xdddddd;
             c.text.color = flickerState ? 0xffffff : 0xdddddd;
-            c.textBlur.color = flickerState ? 0xffffff : c.glowColor;
+            c.textBlur.color = flickerState ? 0xffffff : c.glowColor1;
         }, 19);
         c.text.blend = c.textBlur.blend = BlendMode.ADD;
 
@@ -1122,6 +1169,11 @@ function postUpdate(elapsed) {
     hintTimer += elapsed * 2;
     var targetAmt:Float = (Math.sin(hintTimer) + 1) / 2;
     hintText.alpha = FlxMath.lerp(0.3, 0.9, targetAmt);
+
+    if (afkTimer >= 60) {
+        afkTimer = 0;
+        player?.playAnim('afk', true);
+    }
 }
 
 /////////////////////////////////////////////////////////////////
@@ -1311,7 +1363,7 @@ function regenSongList(?noUpdate) {
     while (i < maxLength) {
         var cap = capsuleGroup.members[i];
         if (cap == null) {
-            var c = new Capsule();
+            var c = new Capsule('menus/freeplay/' + getStyleKey('capsule', 'freeplayCapsule'));
             c.x = FlxG.width;
             c.y = i * 140;
             c.ID = i;

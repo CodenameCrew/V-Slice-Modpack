@@ -139,7 +139,7 @@ class BackingCard extends CustomGroup {
     }
 
     // to character select
-    public function switch() {
+    public function switchCharacter() {
         for (i in backdrops) {
             FlxTween.tween(i.velocity, {x: 0}, 1);
         }

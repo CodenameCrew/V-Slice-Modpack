@@ -24,17 +24,17 @@ class Capsule extends FunkinGroup {
     public var rankBadge:FunkinSprite;
     public var rankBadgeBlur:FunkinSprite; // KILL FUNKIN CREW
     public var goldSparkle:FunkinSprite;
-    public var glowColor:Int = 0x00ccff;
+    public var glowColor1:Int = 0x00ccff;
     public var glowColor2:Int = 0x00ccff; // for when styles are implemented
     public var clipWidth:Int = 290; // 245 with rank
     public var selected:Int = false;
-    public function new() {
+    public function new(?sprite:String) {
         super();
 
         final realScaled = 0.8;
 
         antialiasing = true;
-        capsule = new FunkinSprite(0, 0, Paths.image('menus/freeplay/freeplayCapsule'));
+        capsule = new FunkinSprite(0, 0, Paths.image(sprite ?? 'menus/freeplay/freeplayCapsule'));
         capsule.addAnim('idle', 'mp3 capsule w backing NOT SELECTED', 24, Options.flashingMenu);
         capsule.addAnim('select', 'mp3 capsule w backing0', 24, Options.flashingMenu);
         capsule.playAnim('idle', true);
@@ -157,6 +157,7 @@ class Capsule extends FunkinGroup {
         icon.setPosition(94, 22);
 
         setSize(capsule.width, capsule.height);
+        origin.set(capsule.width * 0.5, capsule.height * 0.5);
 
         super.draw();
     }
@@ -210,7 +211,7 @@ class Capsule extends FunkinGroup {
             switch (meta.icon ?? 'face') {
                 case 'parents-christmas':
                     icon.origin.x = 140;
-                case 'sserafim-kazuha': // not coming but idc
+                case 'sserafim-kazuha':
                     icon.origin.x = 195;
                 default:
                     icon.origin.x = 100;
