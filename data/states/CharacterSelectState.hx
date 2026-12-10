@@ -1,4 +1,5 @@
-var characters = Paths.getFolderContent('data/players').map((a) -> { var _ = a.split('.'); _.pop(); return _.join('.'); });
+import haxe.io.Path;
+var characters = Paths.getFolderContent('data/players').map((a) -> Path.withoutExtension(a));
 var curSelected = 0;
 var text = new FunkinText(500, 500, 500);
 var icon = new HealthIcon();

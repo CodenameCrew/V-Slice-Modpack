@@ -136,7 +136,7 @@ public function copyRimlightTo(rim, target:FlxSprite) {
 }
 
 public function rimlight(?i:FlxSprite) {
-	var shad = new CustomShader('rimlight');
+	var shad = FunkinShader.fromFile('rimlight');
 	shad.matrixA = identity4x4();
 	shad.matrixB = identity4x4();
 	shad.threshold = 0.1;
@@ -191,4 +191,11 @@ public function rimlight(?i:FlxSprite) {
     stupidFunc();
 
 	return shad;
+}
+
+// character change event
+function onCharacterChange(e) {
+	if (!e.event.params[6] || e.oldChar == null || e.newChar == null) return;
+	e.newChar.color = e.oldChar.color;
+	copyRimlightTo(e.oldChar.shader, e.newChar);
 }
