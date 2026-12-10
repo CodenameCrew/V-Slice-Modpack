@@ -24,16 +24,16 @@ function create()
 	playerShoots = FlxG.random.bool(50);
     explode = FlxG.random.bool(8);
 
-    game.insert(game.members.indexOf(playerShoots ? game.boyfriend : game.dad) + 1, picoOpponent = new FunkinSprite(game.dad.x + game.dad.globalOffset.x + 87, game.dad.y + game.dad.globalOffset.y + 385));
-    game.insert(game.members.indexOf(playerShoots ? game.dad : game.boyfriend) + 1, picoPlayer = new FunkinSprite(game.boyfriend.x + game.boyfriend.globalOffset.x + 244, game.boyfriend.y + game.boyfriend.globalOffset.y + 455));
+	picoOpponent = new FunkinSprite(game.dad.x + game.dad.globalOffset.x - 274, game.dad.y + game.dad.globalOffset.y + 188);
+	picoPlayer = new FunkinSprite(game.boyfriend.x + game.boyfriend.globalOffset.x + 480, game.boyfriend.y + game.boyfriend.globalOffset.y + 253);
+
+    game.insert(game.members.indexOf(playerShoots ? game.boyfriend : game.dad) + 1, picoOpponent);
+    game.insert(game.members.indexOf(playerShoots ? game.dad : game.boyfriend) + 1, picoPlayer);
 
     picoOpponent.scrollFactor.set(game.dad.scrollFactor.x, game.dad.scrollFactor.y); picoPlayer.scrollFactor.set(game.boyfriend.scrollFactor.x, game.boyfriend.scrollFactor.y);
     picoOpponent.scale.set(game.dad.scale.x, game.dad.scale.y); picoPlayer.scale.set(game.boyfriend.scale.x, game.boyfriend.scale.y);
     picoOpponent.shader = game.dad.shader; picoPlayer.shader = game.boyfriend.shader;
 
-	var awesomeOffset = (a) -> {
-		return (a ? 350 : -240);
-	}
     for (char in [picoOpponent, picoPlayer])
     {
         char.loadSprite(Paths.image("game/cutscenes/pico/pico_doppleganger"));
@@ -41,12 +41,12 @@ function create()
 
 		// all offsets for each animation are fucked
 		
-		char.addAnim('shoot', 'compressed/picoShoot', 24, false, true, null, awesomeOffset(!playerShoots), 205);
+		char.addAnim('shoot', 'compressed/picoShoot', 24, false);
 
 		// i think these 2 are flipped?
-		char.addAnim('explode', 'compressed/picoExplode', 24, false, true, null, awesomeOffset(playerShoots) + 320, 205);
-		char.addAnim('explode-loop', 'compressed/picoExplode', 12, true, true, [268, 270, 272, 274], awesomeOffset(playerShoots) + 320, 205);
-		char.addAnim('cigarette', 'compressed/picoCigarette', 24, false, true, null, awesomeOffset(playerShoots), 205);
+		char.addAnim('explode', 'compressed/picoExplode', 24, false, true, null, 320);
+		char.addAnim('explode-loop', 'compressed/picoExplode', 12, true, true, [268, 270, 272, 274], 320);
+		char.addAnim('cigarette', 'compressed/picoCigarette', 24, false);
 		char.flipX = playerShoots; // ???
 
 		char.x += 740 * (!playerShoots ? 1 : 0);
@@ -62,7 +62,7 @@ function create()
 	pico2.x += off;
 
 	if(!playerShoots)
-		pico2.x -= explode ? 670 : 950;
+		pico2.x -= explode ? 630 : 950;
 
 	//trace(playerShoots);
 
@@ -78,20 +78,16 @@ function create()
 		bloodPool = new FunkinSprite();
 		bloodPool.loadSprite(Paths.image("game/cutscenes/pico/bloodPool"));
         bloodPool.antialiasing = true;
-		bloodPool.addAnim('loop', 'bloodPool', 24, false, true, null, 1290, 600);
+		bloodPool.addAnim('loop', 'bloodPool', 24, false, true);
+		bloodPool.applyStageMatrix = false;
 		bloodPool.playAnim('loop');
 		bloodPool.scrollFactor.set(pico2.scrollFactor.x, pico2.scrollFactor.y);
-		bloodPool.y = pico2.y + 35;
-		bloodPool.x = pico2.x - 60;
-		bloodPool.x += playerShoots ? -445 : 250;
+		bloodPool.x = pico2.x + 290;
+		bloodPool.x += playerShoots ? -445 : -40;
+		bloodPool.y = pico2.y + 250;
 		bloodPool.active = bloodPool.visible = false;
 		bloodPool.shader = pico2.shader;
-
-		bloodPoolHelperCusAtlasSucks = new FunkinSprite();
-		bloodPoolHelperCusAtlasSucks.makeSolid(1, 1, 0x00000000);
-		bloodPoolHelperCusAtlasSucks.screenCenter();
-		bloodPoolHelperCusAtlasSucks.scrollFactor.set();
-		bloodPoolHelperCusAtlasSucks.onDraw = (b) -> {
+		bloodPool.onDraw = (b) -> {
 			if (game.persistentUpdate) {
 				if (bloodPool.isAnimAtEnd()) {
 					var val = 0.02 * FlxG.elapsed;
@@ -103,7 +99,6 @@ function create()
 		}
 
 		game.insert(game.members.indexOf(pico2), bloodPool);
-		game.insert(game.members.indexOf(pico2), bloodPoolHelperCusAtlasSucks);
 	}
 
 	//game.camGame.zoom = 0.6;
