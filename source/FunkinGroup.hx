@@ -17,8 +17,15 @@ import flixel.FlxLayer;
  */
 class FunkinGroup extends FunkinSprite {
     // this is the heart of the entire thing
+    // does matrix calculations for me without having to copy paste code...yay
     static var ____dummyLayer:FlxLayer = new FlxLayer();
 
+    public function new() {
+		super();
+	}
+
+    //////////////////////////////////////////////////////////////////////////////////////////////
+    // parity with FlxGroup
     var length(get, null):Int;
     function get_length():Int return members.length;
 
@@ -43,10 +50,6 @@ class FunkinGroup extends FunkinSprite {
         members.remove(a, s);
         return a;
     }
-
-	public function new() {
-		super();
-	}
 
 	public function forEach(f) {
 		for (i in members) {
@@ -76,6 +79,9 @@ class FunkinGroup extends FunkinSprite {
         }
 	}
 
+    //////////////////////////////////////////////////////////////////////////////////////////////
+    // bullshit land
+
     override public function isOnScreen(camera:FlxCamera) {
         return (
             x > ((camera.scroll.x * scrollFactor.x) - width ) && x < ((camera.scroll.x * scrollFactor.x) + camera.width) &&
@@ -94,9 +100,10 @@ class FunkinGroup extends FunkinSprite {
         }
 
         // having a layer prevents drawing to camera!!!!! waow
+        final ____layer = layer;
         layer = ____dummyLayer;
         super.draw();
-        layer = null;
+        layer = ____layer;
 
         ____dumpCT.__copyFrom(colorTransform);
 		for (child in members) {
