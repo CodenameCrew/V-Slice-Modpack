@@ -415,10 +415,12 @@ function postCreate() {
 
     // KILL FUNKIN CREW
     var stupidDiffIndex = -1;
-    for (x => i in curDiffList) {
-        if (i.name == Options.freeplayLastDifficulty.toLowerCase()) {
-            stupidDiffIndex = x;
-            break;
+    if (Options.freeplayLastDifficulty != null) {
+        for (x => i in curDiffList) {
+            if (i.name == Options.freeplayLastDifficulty.toLowerCase()) {
+                stupidDiffIndex = x;
+                break;
+            }
         }
     }
 
