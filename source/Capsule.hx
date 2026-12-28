@@ -172,10 +172,6 @@ class Capsule extends FunkinGroup {
     override public function update(elapsed) {
         super.update(elapsed);
 
-        if (icon.getAnimName('confirm') && icon.isAnimAtEnd()) {
-            icon.playAnim('confirm-hold');
-        }
-
         if (selected) clipTimer += elapsed;
 
         if (rank == 'perfect-gold') {
@@ -210,7 +206,7 @@ class Capsule extends FunkinGroup {
             icon.loadSprite(imagePath);
             icon.addAnim('idle', 'idle', 12, true);
             icon.addAnim('confirm', 'confirm0', 12, false);
-            icon.addAnim('confirm-hold', 'confirm-hold', 12, true);
+            icon.addAnim('confirm-loop', 'confirm-hold', 12, true);
             icon.playAnim('idle', true);
             icon.scale.set(2, 2);
             //icon.updateHitbox();

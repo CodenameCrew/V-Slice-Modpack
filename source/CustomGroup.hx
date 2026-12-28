@@ -1,6 +1,6 @@
 import flixel.util.FlxSignal1;
 class CustomGroup extends flixel.FlxSprite {
-    var length(get, null):Int;
+    var length/*(get, null)*/:Int;
     function get_length():Int return members.length;
 
     public var memberAdded:FlxSignal1 = new FlxSignal1();

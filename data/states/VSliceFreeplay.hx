@@ -681,7 +681,7 @@ function postCreate() {
     }
 
     // this is separated because other stuff (switching characters) uses it too
-    var doOpeningFade = false;
+    var doOpeningFade = data?.doOpeningFade ?? false;
     // doOpeningFade = true;
 
     if (doOpeningFade) {
@@ -696,7 +696,7 @@ function postCreate() {
         overlay.blend = BlendMode.SUBTRACT;
         overlay.alpha = 1;
 
-        FlxTween.tween(overlay, {alpha: 0}, 0.4, {ease: FlxEase.sineOut, onComplete: (_) -> {
+        FlxTween.tween(overlay, {alpha: 0}, 0.5, {ease: FlxEase.sineOut, onComplete: (_) -> {
             _.cancel();
             remove(overlay);
             overlay.destroy();
@@ -1256,9 +1256,15 @@ function regenSongRegistry(?extraSort, ?forcedVari, ?forcedDiff) {
             }
 
             // KILL FUNKIN CREW
+            final newVarKey = __characterXML?.get('variation') ?? character;
+            if (!i.variants.contains(newVarKey) && i.metas.get(newVarKey) == null) {
+                var met = Chart.loadChartMeta(i.name, newVarKey, forcedDiff);
+                if (met.variant != null) i.metas[newVarKey] = met;
+            }
+
             if (i.metas.keys().array.length > 0) {
                 for (n => m in i.metas) {
-                    if ((m.player ?? 'bf') != character) continue;
+                    if (m == null ||(m.player ?? 'bf') != character) continue;
                     for (o in m.difficulties) {
                         var foid = o.toLowerCase();
                         var moid = 0;

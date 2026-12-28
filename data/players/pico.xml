@@ -31,11 +31,20 @@
     </freeplay>
 
     <charSelect position="3">
-        <sprite sprite="picoChill" defFps="24" applyStageMatrix="true">
-            <anim name="idle" anim="pretend i know what this means"/>
+        <sprite sprite="pico" beatInterval="1">
+            <anim name="idle"       type="onbeat" anim="idle"     label="true"/>
+            <anim name="select"                   anim="select"   label="true"/>
+            <anim name="deselect"                 anim="deselect" label="true"/>
+            <anim name="in"                       anim="slidein"  label="true"/>
+            <anim name="out"                      anim="slideout" label="true"/>
         </sprite>
-        <gf sprite="neneChill" defFps="24" applyStageMatrix="true" visualizer="true">
-            <anim name="idle" anim="pretend i know what this means"/>
+
+        <!-- pretend visualizer works i do Not want to do that rn -->
+        <gf sprite="nene" beatInterval="1" visualizer="true">
+            <anim name="danceLeft"  type="onbeat" anim="idle"     label="true" indices="0..14"/>
+            <anim name="danceRight" type="onbeat" anim="idle"     label="true" indices="15..29"/>
+            <anim name="select"     loop="true"   anim="confirm"  label="true"/> <!-- David Phantom Arcade Brown when i get you -->
+            <anim name="deselect"                 anim="deselect" label="true"/>
         </gf>
     </charSelect>
 
